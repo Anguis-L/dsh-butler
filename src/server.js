@@ -1,7 +1,7 @@
 import { TOOL_DEFS } from "./tools-defs.js";
 import { callTool } from "./tools/index.js";
 
-export const SERVER_INFO = { name: "dsh-pc-steward", version: "0.2.0" };
+export const SERVER_INFO = { name: "dsh-pc-steward", version: "0.3.0" };
 const PROTOCOL_VERSION = "2024-11-05";
 
 function ok(id, result) {

@@ -35,11 +35,12 @@ node src/index.js
 
 Example MCP client config is in examples/mcp-config.json.
 
-## Tools (20: 15 read-only + 5 confirm-gated actions)
+## Tools (22: 17 read-only + 5 confirm-gated actions)
 
 | Tool | What it does |
 |---|---|
 | butler_system_info | OS, hostname, CPU, memory, uptime |
+| butler_health_report | one-call health snapshot (system/disk/net/startup/errors/software) |
 | butler_disk_usage | per-volume total / used / free |
 | butler_process_top | top processes by memory (CPU on POSIX) |
 | butler_find_files | bounded filename wildcard search |
@@ -56,6 +57,7 @@ Example MCP client config is in examples/mcp-config.json.
 | butler_kill_process | terminate a process by pid/name (confirm-gated; critical protected) |
 | butler_quarantine_files | move a folder's files into a reversible _quarantine (confirm-gated) |
 | butler_list_skills | list bundled skills |
+| butler_read_skill | read a skill's full SKILL.md body |
 | butler_diagnose | map a symptom to a skill |
 | butler_task_breakdown | phased safe plan for a goal |
 | butler_guard_command | classify a command before running |
@@ -72,6 +74,14 @@ Example MCP client config is in examples/mcp-config.json.
 | network-diagnosis | network / DNS / VPN triage |
 | startup-optimization | boot-time autorun inspection |
 | software-audit | installed-software inventory |
+| driver-diagnosis | driver problem triage |
+| event-log-triage | recent event-log error triage |
+| disk-performance | slow / high disk usage triage |
+| security-baseline | read-only security posture check |
+
+## Scheduled inspection
+
+Run a daily health check from a DSH scheduled task by calling **butler_health_report** (quick:true for a fast pass). The report returns summary flags such as near-full disks, memory pressure, recent errors and autorun count.
 
 ## Safety
 

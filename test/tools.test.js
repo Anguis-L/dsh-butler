@@ -24,6 +24,8 @@ test("every tool def is implemented (no Unknown tool)", async function () {
     butler_startup_items: {},
     butler_event_errors: { limit: 1 },
     butler_installed_software: {},
+    butler_health_report: { quick: true },
+    butler_read_skill: { id: "disk-space-analysis" },
     butler_open_path: { target: tmp },
     butler_open_url: { url: "https://example.com" },
     butler_open_app: { target: join(tmp, "a.txt") },
