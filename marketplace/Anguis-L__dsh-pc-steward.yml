@@ -1,0 +1,6 @@
+url: https://github.com/Anguis-L/dsh-pc-steward
+name: Anguis-L/dsh-pc-steward
+category: tools
+description:
+  en: 'DSH-native PC steward: read-only diagnostics for system, disk, network, startup and event logs, dry-run file-organize plans, symptom-to-skill matching and a command guard, plus eight Agent Skills.'
+  zh: 'DSH 原生 PC 管家：只读诊断系统 / 磁盘 / 网络 / 开机启动 / 系统事件 / 已装软件，生成文件整理 dry-run 计划，症状转技能匹配与命令分级护栏，另含 8 个 Agent Skills。'
