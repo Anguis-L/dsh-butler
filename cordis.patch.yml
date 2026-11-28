@@ -1,9 +1,9 @@
-# dsh-butler — DSH bundle patch (self-declared mount point).
+# dsh-pc-steward — DSH bundle patch (self-declared mount point).
 # After install, the profile only needs this package in dsh.profile.bundles:
-#   dsh plugin --profile web add dsh-butler
+#   dsh plugin --profile web add dsh-pc-steward
 #   (local dev: dsh plugin --profile web add link:<your plugin dir>)
 - insert:
-    - id: butler
-      name: dsh-butler
+    - id: pc-steward
+      name: dsh-pc-steward
       config:
         enabled: true

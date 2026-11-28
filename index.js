@@ -1,5 +1,5 @@
 /**
- * dsh-butler — DSH plugin host half.
+ * dsh-pc-steward — DSH plugin host half.
  * Registers the butler tools into DeepSeek Harness via ctx.tools.register().
  * The same tools are also exposed as a standalone MCP server at src/index.js.
  */
@@ -7,7 +7,7 @@ import { TOOL_DEFS } from "./src/tools-defs.js";
 import { callTool } from "./src/tools/index.js";
 import { resolveDefineTool } from "./lib/hostdeps.mjs";
 
-export const name = "butler";
+export const name = "pc-steward";
 export const inject = ["tools"];
 
 const defineTool = await resolveDefineTool();

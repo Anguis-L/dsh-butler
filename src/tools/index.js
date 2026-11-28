@@ -1,6 +1,9 @@
 import { system_info, disk_usage, process_top } from "./system.js";
 import { find_files, organize_plan } from "./files.js";
 import { list_skills, diagnose, task_breakdown } from "./butler.js";
+import { network_info } from "./net.js";
+import { startup_items, event_errors, installed_software } from "./winops.js";
+import { dir_size } from "./size.js";
 import { classifyCommand } from "../lib/safety.js";
 
 export async function callTool(name, args) {
@@ -10,6 +13,11 @@ export async function callTool(name, args) {
     case "butler_process_top": return process_top(args);
     case "butler_find_files": return find_files(args);
     case "butler_organize_plan": return organize_plan(args);
+    case "butler_dir_size": return dir_size(args);
+    case "butler_network_info": return network_info(args);
+    case "butler_startup_items": return startup_items(args);
+    case "butler_event_errors": return event_errors(args);
+    case "butler_installed_software": return installed_software(args);
     case "butler_list_skills": return list_skills(args);
     case "butler_diagnose": return diagnose(args);
     case "butler_task_breakdown": return task_breakdown(args);

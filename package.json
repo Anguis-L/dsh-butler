@@ -1,30 +1,31 @@
 {
-  "name": "dsh-butler",
+  "name": "dsh-pc-steward",
   "version": "0.1.0",
-  "description": "DSH plugin: a safe, read-only PC-butler toolkit for DeepSeek Harness — system/disk/process diagnostics, dry-run file-organize plans, symptom-to-skill matching, command guard, plus 5 Agent Skills.",
+  "description": "DSH-native PC steward for DeepSeek Harness: read-only system/disk/network/startup/event-log/software diagnostics, dry-run file-organize plans, symptom-to-skill matching and a command guard, plus 5 Agent Skills.",
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "mcp",
     "agent-skills",
+    "pc-steward",
     "butler",
-    "pc-agent",
-    "it-ops"
+    "it-ops",
+    "diagnostics"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Anguis-L/dsh-butler.git"
+    "url": "git+https://github.com/Anguis-L/dsh-pc-steward.git"
   },
-  "homepage": "https://github.com/Anguis-L/dsh-butler#readme",
+  "homepage": "https://github.com/Anguis-L/dsh-pc-steward#readme",
   "bugs": {
-    "url": "https://github.com/Anguis-L/dsh-butler/issues"
+    "url": "https://github.com/Anguis-L/dsh-pc-steward/issues"
   },
   "license": "MIT",
   "type": "module",
   "main": "index.js",
   "bin": {
-    "dsh-butler": "src/index.js"
+    "dsh-pc-steward": "src/index.js"
   },
   "exports": {
     ".": "./index.js",

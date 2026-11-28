@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "dsh-butler": {
+    "dsh-pc-steward": {
       "command": "node",
-      "args": ["/absolute/path/to/dsh-butler/src/index.js"]
+      "args": ["/absolute/path/to/dsh-pc-steward/src/index.js"]
     }
   }
 }

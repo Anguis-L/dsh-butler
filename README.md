@@ -1,13 +1,14 @@
-# dsh-butler
+# dsh-pc-steward
 
-A **DSH (DeepSeek Harness) plugin** that gives the harness a safe, inspectable **PC-butler** toolkit:
-diagnose the machine, plan file cleanup, match symptoms to skills, and refuse destructive commands
-before they run. It also ships as a plain MCP server for any MCP client.
+A **DSH (DeepSeek Harness) plugin**: a safe, DSH-native **PC steward** that inspects the machine,
+plans file cleanup, matches symptoms to skills, and refuses destructive commands before they run.
+The same tools also ship as a plain MCP server. Its aim is to be a dependable in-harness
+replacement for heavyweight desktop "AI butler" apps.
 
 ## What it is
 
-- A **DSH plugin**: declared via package.json keywords (dsh, dsh-plugin, deepseek-harness) and a
-  cordis bundle patch; the host half registers tools into DSH through ctx.tools.register().
+- A **DSH plugin**: package keywords (dsh, dsh-plugin, deepseek-harness) + a cordis bundle patch;
+  the host half registers tools into DSH via ctx.tools.register().
 - A **Model Context Protocol server**: the same tools are exposed over stdio at src/index.js.
 - An **Agent Skills pack**: 5 SKILL.md playbooks in skills/.
 
@@ -15,13 +16,16 @@ before they run. It also ships as a plain MCP server for any MCP client.
 
 ~~~
 # from npm (once published)
-dsh plugin --profile web add dsh-butler
+dsh plugin --profile web add dsh-pc-steward
 
 # or straight from this repo
-dsh plugin --profile web add github:Anguis-L/dsh-butler
+dsh plugin --profile web add github:Anguis-L/dsh-pc-steward
+
+# local development (link a checkout)
+dsh plugin --profile web add link:/absolute/path/to/dsh-pc-steward
 ~~~
 
-Then restart dsh once (plugins assemble at the bundle layer). Requires dsh >= 0.1.7-rc.1 and Node >= 22.
+Then restart dsh once, or let DSH HMR re-compose. Requires dsh >= 0.1.7-rc.1 and Node >= 22.
 
 ## Use as a plain MCP server
 
@@ -31,7 +35,7 @@ node src/index.js
 
 Example MCP client config is in examples/mcp-config.json.
 
-## Tools (read-only by default)
+## Tools (14, read-only by default)
 
 | Tool | What it does |
 |---|---|
@@ -40,6 +44,11 @@ Example MCP client config is in examples/mcp-config.json.
 | butler_process_top | top processes by memory (CPU on POSIX) |
 | butler_find_files | bounded filename wildcard search |
 | butler_organize_plan | dry-run folder grouping plan |
+| butler_dir_size | total size + largest subfolders of a directory |
+| butler_network_info | network interfaces and addresses |
+| butler_startup_items | Windows Run-key / Startup-folder autoruns |
+| butler_event_errors | recent Windows System event-log errors |
+| butler_installed_software | installed software names (Windows uninstall registry) |
 | butler_list_skills | list bundled skills |
 | butler_diagnose | map a symptom to a skill |
 | butler_task_breakdown | phased safe plan for a goal |
