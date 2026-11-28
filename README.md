@@ -63,6 +63,9 @@ Example MCP client config is in examples/mcp-config.json.
 | file-organizer | dry-run folder sorting |
 | it-asset-inventory | machine asset record |
 | system-tuneup | performance and memory checks |
+| network-diagnosis | network / DNS / VPN triage |
+| startup-optimization | boot-time autorun inspection |
+| software-audit | installed-software inventory |
 
 ## Safety
 
