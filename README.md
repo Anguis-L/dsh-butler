@@ -35,7 +35,7 @@ node src/index.js
 
 Example MCP client config is in examples/mcp-config.json.
 
-## Tools (16: read-only, plus one confirm-gated action)
+## Tools (20: 15 read-only + 5 confirm-gated actions)
 
 | Tool | What it does |
 |---|---|
@@ -51,6 +51,10 @@ Example MCP client config is in examples/mcp-config.json.
 | butler_event_errors | recent Windows System event-log errors |
 | butler_installed_software | installed software names (Windows uninstall registry) |
 | butler_open_path | open a path in the OS file manager (confirm-gated) |
+| butler_open_url | open an http(s) URL in the browser (confirm-gated) |
+| butler_open_app | launch an application by path (confirm-gated) |
+| butler_kill_process | terminate a process by pid/name (confirm-gated; critical protected) |
+| butler_quarantine_files | move a folder's files into a reversible _quarantine (confirm-gated) |
 | butler_list_skills | list bundled skills |
 | butler_diagnose | map a symptom to a skill |
 | butler_task_breakdown | phased safe plan for a goal |
@@ -73,6 +77,7 @@ Example MCP client config is in examples/mcp-config.json.
 
 Read-only by default. Mutations are returned as dry-run plans and require explicit user approval.
 butler_guard_command scores any command as safe / review / blocked before it is run.
+All action tools (open, kill, quarantine) return a plan by default and only act when called with confirm:true; critical system processes and system directories are refused.
 
 ## Layout
 

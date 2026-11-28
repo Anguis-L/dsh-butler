@@ -25,6 +25,10 @@ test("every tool def is implemented (no Unknown tool)", async function () {
     butler_event_errors: { limit: 1 },
     butler_installed_software: {},
     butler_open_path: { target: tmp },
+    butler_open_url: { url: "https://example.com" },
+    butler_open_app: { target: join(tmp, "a.txt") },
+    butler_kill_process: { name: "definitely-not-a-real-process.exe" },
+    butler_quarantine_files: { dir: tmp },
     butler_list_skills: {},
     butler_diagnose: { symptom: "disk full" },
     butler_task_breakdown: { goal: "clean disk" },
@@ -40,6 +44,22 @@ test("every tool def is implemented (no Unknown tool)", async function () {
 test("open_path defaults to a plan (no side effect)", async function () {
   const out = await callTool("butler_open_path", { target: tmp });
   assert.equal(out.mode, "plan");
+});
+
+test("open_url defaults to a plan", async function () {
+  const out = await callTool("butler_open_url", { url: "https://example.com" });
+  assert.equal(out.mode, "plan");
+});
+
+test("kill_process refuses critical process even with confirm", async function () {
+  const out = await callTool("butler_kill_process", { name: "lsass.exe", confirm: true });
+  assert.equal(out.mode, "refused");
+});
+
+test("quarantine_files plan does not move files", async function () {
+  const out = await callTool("butler_quarantine_files", { dir: tmp });
+  assert.equal(out.mode, "plan");
+  assert.ok(out.count >= 1);
 });
 
 test("guard classifications", function () {
