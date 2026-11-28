@@ -35,7 +35,7 @@ node src/index.js
 
 Example MCP client config is in examples/mcp-config.json.
 
-## Tools (14, read-only by default)
+## Tools (16: read-only, plus one confirm-gated action)
 
 | Tool | What it does |
 |---|---|
@@ -43,12 +43,14 @@ Example MCP client config is in examples/mcp-config.json.
 | butler_disk_usage | per-volume total / used / free |
 | butler_process_top | top processes by memory (CPU on POSIX) |
 | butler_find_files | bounded filename wildcard search |
+| butler_find_large_files | largest files under a directory |
 | butler_organize_plan | dry-run folder grouping plan |
 | butler_dir_size | total size + largest subfolders of a directory |
 | butler_network_info | network interfaces and addresses |
 | butler_startup_items | Windows Run-key / Startup-folder autoruns |
 | butler_event_errors | recent Windows System event-log errors |
 | butler_installed_software | installed software names (Windows uninstall registry) |
+| butler_open_path | open a path in the OS file manager (confirm-gated) |
 | butler_list_skills | list bundled skills |
 | butler_diagnose | map a symptom to a skill |
 | butler_task_breakdown | phased safe plan for a goal |

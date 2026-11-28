@@ -4,8 +4,9 @@ dsh-pc-steward 是一个 **DSH（DeepSeek Harness）插件**，给 Harness 装�
 
 ## 它提供什么
 
-- 14 个只读工具：系统信息 / 磁盘用量 / 进程 Top / 文件查找 / 整理计划（dry-run）/ 目录占用 /
-  网络信息 / 开机启动项 / 系统事件错误 / 已装软件 / 技能匹配 / 任务拆解 / 命令分级。
+- 16 个工具（15 只读 + 1 个需 confirm 的开路径动作）：系统信息 / 磁盘用量 / 进程 Top / 文件查找 /
+  大文件查找 / 整理计划（dry-run）/ 目录占用 / 网络信息 / 开机启动项 / 系统事件错误 / 已装软件 /
+  开路径（confirm）/ 技能匹配 / 任务拆解 / 命令分级。
 - 8 个 Agent Skills（SKILL.md）：磁盘空间分析、蓝屏排查、文件整理、IT 资产盘点、性能检查、网络诊断、开机启动优化、软件清单审计。
 
 ## 帮用户安装时，按这个顺序
@@ -16,7 +17,7 @@ dsh-pc-steward 是一个 **DSH（DeepSeek Harness）插件**，给 Harness 装�
    - 直接来源仓库：dsh plugin --profile web add github:Anguis-L/dsh-pc-steward
    - 本地开发：dsh plugin --profile web add link:<插件目录>
 3. 提醒用户重启一次 dsh（插件在 bundle 层组装，需重启生效；新版支持 HMR 热挂载）。
-4. 重启后在工具的注册列表里应能看到 butler_ 前缀的 14 个工具。
+4. 重启后在工具的注册列表里应能看到 butler_ 前缀的 16 个工具。
 
 ## 安全边界
 
