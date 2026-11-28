@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Show node version
+        run: node --version
+      - name: Run tests
+        run: node --test
+      - name: Smoke import
+        run: node -e "import('./src/server.js').then(m=>m.handleMessage({jsonrpc:'2.0',id:1,method:'tools/list'})).then(r=>console.log('tools',r.result.tools.length))"

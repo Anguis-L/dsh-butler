@@ -1,0 +1,18 @@
+{
+  "name": "ai-butler-kit",
+  "version": "0.1.0",
+  "description": "Dependency-free Model Context Protocol (MCP) server plus an Agent Skills pack that gives any agent a safe, inspectable PC-butler toolkit.",
+  "type": "module",
+  "bin": { "ai-butler-kit": "src/index.js" },
+  "main": "src/server.js",
+  "exports": { ".": "./src/server.js" },
+  "files": ["src", "skills", "docs", "README.md", "LICENSE"],
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "smoke": "node -e \"import('./src/server.js').then(function(m){return m.handleMessage({jsonrpc:'2.0',id:1,method:'tools/list'})}).then(function(r){console.log('tools:',r.result.tools.length)})\""
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "model-context-protocol", "agent", "skills", "butler", "pc-agent", "automation", "it-ops"],
+  "license": "MIT"
+}

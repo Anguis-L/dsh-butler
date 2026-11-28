@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-butler-kit": {
+      "command": "node",
+      "args": ["G:/ai-butler-kit/src/index.js"]
+    }
+  }
+}
