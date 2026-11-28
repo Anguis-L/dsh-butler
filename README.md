@@ -1,44 +1,37 @@
-# ai-butler-kit
+# dsh-butler
 
-A small, dependency-free **Model Context Protocol (MCP) server** plus an **Agent Skills pack**
-that gives any compatible agent a safe, inspectable **PC-butler** toolkit: inspect the machine,
-diagnose common problems, plan file cleanup, and refuse destructive commands before they run.
+A **DSH (DeepSeek Harness) plugin** that gives the harness a safe, inspectable **PC-butler** toolkit:
+diagnose the machine, plan file cleanup, match symptoms to skills, and refuse destructive commands
+before they run. It also ships as a plain MCP server for any MCP client.
 
-It is a reusable spine, not a monolithic app. The host brings the chat UI, model routing and memory;
-this kit brings the skills, the read-only tools and the safety guardrails.
+## What it is
 
-## Highlights
+- A **DSH plugin**: declared via package.json keywords (dsh, dsh-plugin, deepseek-harness) and a
+  cordis bundle patch; the host half registers tools into DSH through ctx.tools.register().
+- A **Model Context Protocol server**: the same tools are exposed over stdio at src/index.js.
+- An **Agent Skills pack**: 5 SKILL.md playbooks in skills/.
 
-- **Zero runtime dependencies** — pure Node.js ESM, starts instantly, easy to audit.
-- **Read-only by design** — every tool inspects; changes are returned as dry-run plans for approval.
-- **Agent Skills included** — 5 SKILL.md playbooks (disk, BSOD, file organizer, asset inventory, tuneup).
-- **Safe by default** — butler_guard_command classifies shell commands as safe / review / blocked.
-- **Portable** — works with any MCP client (Claude Desktop, Claude Code, Codex, custom hosts).
+## Install as a DSH plugin
 
-## Quickstart
+~~~
+# from npm (once published)
+dsh plugin --profile web add dsh-butler
 
-Requires Node.js 18 or newer.
+# or straight from this repo
+dsh plugin --profile web add github:Anguis-L/dsh-butler
+~~~
+
+Then restart dsh once (plugins assemble at the bundle layer). Requires dsh >= 0.1.7-rc.1 and Node >= 22.
+
+## Use as a plain MCP server
 
 ~~~
 node src/index.js
 ~~~
 
-The server speaks MCP over stdio. Point your MCP client at it:
+Example MCP client config is in examples/mcp-config.json.
 
-~~~
-{
-  "mcpServers": {
-    "ai-butler-kit": {
-      "command": "node",
-      "args": ["/absolute/path/to/ai-butler-kit/src/index.js"]
-    }
-  }
-}
-~~~
-
-See examples/mcp-config.json for a ready snippet.
-
-## Tools
+## Tools (read-only by default)
 
 | Tool | What it does |
 |---|---|
@@ -62,28 +55,29 @@ See examples/mcp-config.json for a ready snippet.
 | it-asset-inventory | machine asset record |
 | system-tuneup | performance and memory checks |
 
+## Safety
+
+Read-only by default. Mutations are returned as dry-run plans and require explicit user approval.
+butler_guard_command scores any command as safe / review / blocked before it is run.
+
+## Layout
+
+~~~
+index.js            DSH plugin host half (registers tools)
+cordis.patch.yml    DSH bundle patch (mount point)
+lib/hostdeps.mjs    defineTool resolver with fallback
+src/                MCP server + tool implementations
+skills/             SKILL.md playbooks
+docs/               architecture, security, skill authoring
+examples/           sample MCP client config
+test/               node:test suite
+~~~
+
 ## Test
 
 ~~~
 node --test
 ~~~
-
-## Layout
-
-~~~
-src/        MCP server (index, server, tools, lib)
-skills/     SKILL.md playbooks
-docs/       architecture, security, skill authoring
-examples/   sample MCP client config
-test/       node:test suite
-~~~
-
-## Roadmap
-
-- richer cross-platform process metrics
-- signed skill manifests
-- optional adapter for the official MCP SDK
-- more IT-ops skills (network, driver, startup items)
 
 ## License
 

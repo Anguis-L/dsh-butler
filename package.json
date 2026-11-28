@@ -1,18 +1,72 @@
 {
-  "name": "ai-butler-kit",
+  "name": "dsh-butler",
   "version": "0.1.0",
-  "description": "Dependency-free Model Context Protocol (MCP) server plus an Agent Skills pack that gives any agent a safe, inspectable PC-butler toolkit.",
+  "description": "DSH plugin: a safe, read-only PC-butler toolkit for DeepSeek Harness — system/disk/process diagnostics, dry-run file-organize plans, symptom-to-skill matching, command guard, plus 5 Agent Skills.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "agent-skills",
+    "butler",
+    "pc-agent",
+    "it-ops"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anguis-L/dsh-butler.git"
+  },
+  "homepage": "https://github.com/Anguis-L/dsh-butler#readme",
+  "bugs": {
+    "url": "https://github.com/Anguis-L/dsh-butler/issues"
+  },
+  "license": "MIT",
   "type": "module",
-  "bin": { "ai-butler-kit": "src/index.js" },
-  "main": "src/server.js",
-  "exports": { ".": "./src/server.js" },
-  "files": ["src", "skills", "docs", "README.md", "LICENSE"],
+  "main": "index.js",
+  "bin": {
+    "dsh-butler": "src/index.js"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./mcp": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "lib",
+    "src",
+    "skills",
+    "docs",
+    "examples",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.1.7-rc.1",
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node src/index.js",
-    "test": "node --test",
-    "smoke": "node -e \"import('./src/server.js').then(function(m){return m.handleMessage({jsonrpc:'2.0',id:1,method:'tools/list'})}).then(function(r){console.log('tools:',r.result.tools.length)})\""
+    "mcp": "node src/index.js",
+    "test": "node --test"
   },
-  "engines": { "node": ">=18" },
-  "keywords": ["mcp", "model-context-protocol", "agent", "skills", "butler", "pc-agent", "automation", "it-ops"],
-  "license": "MIT"
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

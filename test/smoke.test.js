@@ -4,7 +4,7 @@ import { handleMessage } from "../src/server.js";
 
 test("initialize handshake", async function () {
   const res = await handleMessage({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } });
-  assert.equal(res.result.serverInfo.name, "ai-butler-kit");
+  assert.equal(res.result.serverInfo.name, "dsh-butler");
   assert.ok(res.result.capabilities.tools);
 });
 

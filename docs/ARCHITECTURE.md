@@ -1,6 +1,6 @@
 # Architecture
 
-ai-butler-kit is intentionally small and dependency-free. It is two things in one repo:
+dsh-butler is intentionally small and dependency-free. It is three things in one repo:
 
 1. **A Model Context Protocol (MCP) server** exposed over stdio (JSON-RPC 2.0, newline-delimited).
 2. **An Agent Skills pack** in the standard SKILL.md format (YAML frontmatter + Markdown body).

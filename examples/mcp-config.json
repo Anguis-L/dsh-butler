@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "ai-butler-kit": {
+    "dsh-butler": {
       "command": "node",
-      "args": ["G:/ai-butler-kit/src/index.js"]
+      "args": ["/absolute/path/to/dsh-butler/src/index.js"]
     }
   }
 }
