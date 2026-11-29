@@ -61,19 +61,20 @@ const CATEGORIES = {
 };
 
 function isForbiddenDir(abs) {
-  const b = path.basename(abs).toLowerCase();
-  if (b === "") return true;
+  const norm = String(abs).split(path.sep).join("/");
+  const segs = norm.split("/").filter(Boolean).map(function (s) { return s.toLowerCase(); });
   const bad = ["windows", "program files", "program files (x86)", "system32", "programdata", "system"];
-  return bad.indexOf(b) >= 0;
+  for (const s of segs) { if (bad.indexOf(s) >= 0) return true; }
+  return false;
 }
 
 export async function quarantine_files(args) {
   const dir = args && args.dir;
   if (!dir) throw new Error("dir is required");
   const abs = path.resolve(String(dir));
+  if (isForbiddenDir(abs)) return { mode: "refused", reason: "Refusing to touch a system directory: " + abs };
   const st = await fsp.stat(abs).catch(function () { return null; });
   if (!st || !st.isDirectory()) throw new Error("Not a directory: " + abs);
-  if (isForbiddenDir(abs)) return { mode: "refused", reason: "Refusing to touch a system directory: " + abs };
   const entries = await fsp.readdir(abs, { withFileTypes: true });
   const plan = [];
   for (const e of entries) {
