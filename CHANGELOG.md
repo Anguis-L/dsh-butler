@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+- Desktop compatibility fix: dsh-tools@0.2.x defineTool requires output { schema, render }; updated tool registration and required params.
+- hostdeps: locate @deepseek-ai/dsh-tools under Program Files / DSH_HOST_MODULES; local fallback only under tests.
+
 ## 0.4.1
 - Add humanSize (B/KB/MB/GB); dir_size and find_large_files now include human sizes; mb uses 2 decimals.
 
