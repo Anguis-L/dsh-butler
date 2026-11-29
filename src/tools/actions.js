@@ -1,6 +1,7 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { execFile } from "node:child_process";
+import { mb } from "../lib/format.js";
 
 export async function find_large_files(args) {
   const root = args && args.root;
@@ -27,7 +28,8 @@ export async function find_large_files(args) {
   }
   await walk(abs, 0);
   found.sort(function (a, b) { return b.bytes - a.bytes; });
-  return { root: abs, scanned: found.length, top: found.slice(0, limit) };
+  const top = found.slice(0, limit).map(function (f) { return { path: f.path, bytes: f.bytes, mb: mb(f.bytes) }; });
+  return { root: abs, scanned: found.length, top: top };
 }
 
 export async function open_path(args) {

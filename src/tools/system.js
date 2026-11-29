@@ -3,6 +3,7 @@ import fs from "node:fs";
 import fsp from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { gb } from "../lib/format.js";
 
 const pexec = promisify(execFile);
 
@@ -44,6 +45,9 @@ export async function disk_usage() {
         totalBytes: total,
         freeBytes: free,
         usedBytes: total - free,
+        totalGB: gb(total),
+        freeGB: gb(free),
+        usedGB: gb(total - free),
         usedPercent: total ? Math.round((1 - free / total) * 1000) / 10 : null,
       });
     } catch (e) {

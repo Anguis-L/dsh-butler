@@ -102,6 +102,10 @@ examples/           sample MCP client config
 test/               node:test suite
 ~~~
 
+## Usage examples
+
+See docs/USAGE.md for realistic prompts, tool flows and a daily-inspection recipe.
+
 ## Test
 
 ~~~

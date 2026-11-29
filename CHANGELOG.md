@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+- Usability: human-readable sizes (GB/MB) on disks, dir_size and find_large_files.
+- health_report now returns ok + actionable recommendations, and human memory/disk fields.
+- Add docs/USAGE.md with real prompts, tool flows and a daily-inspection recipe.
+- Tests: 17 passing.
+
 ## 0.3.0
 - Add butler_health_report (one-call health snapshot, suitable for scheduled inspection).
 - Add butler_read_skill (read a skill's full SKILL.md body).

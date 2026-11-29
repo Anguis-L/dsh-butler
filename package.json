@@ -1,6 +1,6 @@
 {
   "name": "dsh-pc-steward",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "DSH-native PC steward for DeepSeek Harness: read-only system/disk/network/startup/event-log/software diagnostics, dry-run file-organize plans, symptom-to-skill matching and a command guard, plus 5 Agent Skills.",
   "keywords": [
     "dsh",
