@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
-import { mb } from "../lib/format.js";
+import { mb, humanSize } from "../lib/format.js";
 
 export async function dir_size(args) {
   const dir = args && args.dir;
@@ -34,6 +34,6 @@ export async function dir_size(args) {
     else if (e.isFile()) { try { const s = await fsp.stat(p); total += s.size; } catch (e2) {} }
   }
   subs.sort(function (a, b) { return b.bytes - a.bytes; });
-  const top = subs.slice(0, 15).map(function (s) { return { name: s.name, bytes: s.bytes, mb: mb(s.bytes) }; });
-  return { directory: abs, maxDepth: maxDepth, totalBytes: total, totalMB: mb(total), top: top };
+  const top = subs.slice(0, 15).map(function (s) { return { name: s.name, bytes: s.bytes, mb: mb(s.bytes), human: humanSize(s.bytes) }; });
+  return { directory: abs, maxDepth: maxDepth, totalBytes: total, totalMB: mb(total), totalHuman: humanSize(total), top: top };
 }

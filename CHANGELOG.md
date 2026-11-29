@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.1
+- Add humanSize (B/KB/MB/GB); dir_size and find_large_files now include human sizes; mb uses 2 decimals.
+
 ## 0.4.0
 - Usability: human-readable sizes (GB/MB) on disks, dir_size and find_large_files.
 - health_report now returns ok + actionable recommendations, and human memory/disk fields.
